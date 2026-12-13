@@ -1,0 +1,123 @@
+/* 1. 全局重置：永远是第一段 */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* 2. 页面背景 + 居中对齐 */
+body {
+  margin: 0px;                      /* body 默认有 8px 外边距，不清掉永远有白边 */
+  min-height: 100vh;
+  padding: 24px 16px;
+  display: flex;
+  justify-content: center;        /* 主轴：水平居中 */
+  align-items: center;            /* 交叉轴：垂直居中 */
+  background: #f2f4f7;
+  font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+
+/* 3. 卡片 */
+form {
+  width: 100%;
+  max-width: 420px;
+  background: #fff;
+  padding: 32px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+legend {
+  padding: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #101828;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"] {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+input:focus {
+  outline: 2px solid #1677ff;   /* 用主题色 */
+  outline-offset: 1px;
+  border-color: #1677ff;
+}
+
+label {
+  font-size: 14px;
+  color: #333;
+}
+
+button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 4px;
+  background: #1677ff;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button[type="reset"] {
+  background: #fff;
+  color: #344054;
+  border: 1px solid #d0d5dd;
+}
+
+button[type="reset"]:hover {
+  background: #f9fafb;
+}
+
+button:hover {
+  background: #0958d9;
+}
+
+button,
+input {
+  font-family: inherit;   /* 补上这一行 */
+}
+
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;              /* 关键！见下 */
+  display: flex;
+  flex-direction: column;
+  gap: 16px;                 /* 字段之间的距离，统一在这里控制 */
+}
+
+/* 4. 每组字段：标签在上、输入框在下 */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* 5. 性别那组：两个选项横排 */
+.gender-options {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.field-title {
+  font-size: 14px;
+  color: #333;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+

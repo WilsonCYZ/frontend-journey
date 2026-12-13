@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注册 - Day 01</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <form>
+        <fieldset>
+            <legend>个人信息</legend>
+            <div class="field">
+                <label for="name">姓名:</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+
+            <div class="field">
+                <label for="password">密码:</label>
+                <input type="password" id="password" name="password" minlength="8" maxlength="100" required>
+            </div>
+
+            <div class="field">
+                <span class="field-title">性别:</span>
+                <div class="gender-options">
+                    <input type="radio" id="gender-male" name="gender" value="male">
+                    <label for="gender-male">男</label>
+                    <input type="radio" id="gender-female" name="gender" value="female">
+                    <label for="gender-female">女</label>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="email">邮箱:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="field">
+                <label for="age">年龄:</label>
+                <input type="number" id="age" name="age" min="0">
+            </div>  
+        </fieldset>
+
+        <div class="actions">
+            <button type="submit">提交</button>
+            <button type="reset">重置</button>
+        </div>
+    </form>
+</body>
+
+</html>
