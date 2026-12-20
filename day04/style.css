@@ -1,0 +1,146 @@
+body {
+    margin: 0;
+    /* padding: 24px 16px; */
+}
+
+/*position: relative + 定宽*/
+.avatar-box {
+    position: relative;
+    margin: 0 auto;
+    width: 120px;
+}
+
+img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
+
+/* 
+定位到右下角 + 背景色 + 圆角 + 小字号 
+右下角一个绿色「在线」角标，压在头像角上
+*/
+.badge {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background: #12b76a;
+    color: #fff;
+    font-size: 14px;
+    border: 2px solid #fff;
+    /* 白色描边，和头像分隔开 */
+    border-radius: 999px;
+    /* 胶囊形，比 50% 更适合长文字 */
+}
+
+/*
+.cover 先用固定高度（比如 height: 140px）加个 background: #e5e7eb，第 3 步再换成 aspect-ratio
+先试 grid-template-columns: repeat(3, 1fr) —— 拖动窗口时列数不变，只有卡片变窄
+换成 repeat(auto-fit, minmax(240px, 1fr)) —— 拖动窗口，列数会自己变
+*/
+
+/* 1. 容器：网格规则写这里 */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+
+    padding: 0 16px;
+    margin: 24px auto;
+}
+
+/* 2. 卡片：只负责自己的样子 */
+.card {
+    background: #fff;
+    border: 1px solid #eef0f2;
+    border-radius: 12px;
+    /* 让封面的直角被卡片的圆角裁掉 */
+    overflow: hidden;
+
+    position: relative;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    /* 向上移动 4px */
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+    /* 阴影变大、变淡 */
+}
+
+/* .card 里已经有 position: relative 了（上面 hover 那段一起加的） */
+
+.card-badge {
+  position: absolute;   /* 脱离文档流，相对 .card 定位 */
+  top: 12px;            /* 距 .card 顶部 12px */
+  right: 12px;          /* 距 .card 右侧 12px */
+  background: #f04438;  /* 红色 */
+  color: #fff;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px; /* 胶囊形 */
+}
+
+/* 3. 封面：正常文档流 + 固定高度 */
+/* 封面改成宽高比，拖窗口比例不变 */
+.cover {
+  aspect-ratio: 16 / 10;   /* 删掉 height: 140px */
+  background: #e5e7eb;
+}
+
+/* 4. 文字留点边距 */
+.card h3 {
+    margin: 14px 16px 6px;
+    font-size: 16px;
+}
+
+/* 描述最多两行，超出省略号 */
+.card p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin: 0 16px 16px;  
+  font-size: 14px;         
+  color: #667085;        
+}
+
+/* 吸顶导航 */
+.site-header {
+    position: sticky;
+    /* ① 粘性定位 */
+    top: 0;
+    /* ② 阈值：滚到顶部就粘住 */
+    z-index: 10;
+    /* ③ 压住下面的卡片 */
+    background: #fff;
+    border-bottom: 1px solid #eef0f2;
+}
+
+/* 导航内部布局 */
+.header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav {
+    display: flex;
+    gap: 20px;
+}
+
+.nav a {
+    color: #344054;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.nav a:hover {
+    color: #1677ff;
+}

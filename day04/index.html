@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文章列表 - Day 04</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>文章列表</h1>
+    <input id="search" placeholder="搜索文章标题…" />
+    <button id="reload">重新加载</button>
+  </header>
+
+  <div id="status"></div>          <!-- 显示 加载中 / 错误 / 空 -->
+  <div id="list" class="grid"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
