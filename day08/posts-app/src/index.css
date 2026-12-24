@@ -1,4 +1,6 @@
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -22,5 +24,28 @@ body {
   padding: 16px;
 }
 
-.card h3 { margin: 0 0 8px; font-size: 15px; }
-.card p { margin: 0; font-size: 13px; color: #667085; line-height: 1.6; }
+.card h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+.card p {
+  margin: 0;
+  font-size: 13px;
+  color: #667085;
+  line-height: 1.6;
+}
+
+.search-row {
+  max-width: 1100px;
+  margin: 0 auto 16px;
+  padding: 0 16px;
+}
+
+.search-row input {
+  width: 100%;
+  max-width: 320px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #d0d5dd;
+}
