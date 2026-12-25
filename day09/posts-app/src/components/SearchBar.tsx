@@ -1,10 +1,5 @@
 import { useSearchParams } from 'react-router-dom';
 
-// interface SearchBarProps {
-//     keyword: string;
-//     onSetKeyword: (keyword: string) => void;
-// }
-
 export default function SearchBar() {
     const [searchParams, setSearchParams] = useSearchParams();
     const keyword = searchParams.get('q') ?? '';
