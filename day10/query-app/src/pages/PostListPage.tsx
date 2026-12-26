@@ -1,6 +1,6 @@
 import { useSearchParams } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { useState } from 'react';
+// import { useState } from 'react';
 import PostList from '../components/PostList';
 import { useDebounce } from '../hooks/useDebounce';
 import SearchBar from '../components/SearchBar';
