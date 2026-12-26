@@ -1,0 +1,83 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px 16px;
+  background: #f5f6f8;
+  font-family: system-ui, "Microsoft YaHei", sans-serif;
+}
+
+#list.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #eef0f2;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.card h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+.card p {
+  margin: 0;
+  font-size: 13px;
+  color: #667085;
+  line-height: 1.6;
+}
+
+.search-row {
+  max-width: 1100px;
+  margin: 0 auto 16px;
+  padding: 0 16px;
+}
+
+.search-row input {
+  width: 100%;
+  max-width: 320px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #d0d5dd;
+}
+
+/* 卡片链接：去掉链接的默认样式，让卡片恢复原样 */
+.card-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.card-link:hover .card {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);   /* 悬停时卡片浮起，可选 */
+}
+
+/* 导航 */
+.nav {
+  display: flex;
+  gap: 16px;
+  padding: 12px 16px;
+  max-width: 1100px;
+  margin: 0 auto 16px;
+}
+
+.nav a {
+  text-decoration: none;
+  color: #344054;
+  font-size: 14px;
+}
+
+.nav a.active {
+  color: #1677ff;
+  font-weight: 600;
+}
