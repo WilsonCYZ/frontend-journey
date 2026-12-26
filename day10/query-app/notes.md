@@ -26,6 +26,8 @@ onSuccess: () => queryClient.invalidateQueries({ queryKey: ['posts'] }),
 ```
 queryKey: ['posts'] 是前缀匹配，会失效所有以 'posts' 开头的 query。适合“服务端才是权威数据源”的场景。
 
+缓存里的每条数据都必须有唯一的 id，因为 React 的 key 要使用它。
+
 ### setQueryData —— 直接改缓存，立即响应，不发网络请求
 ``` tsx
 onSuccess: (newPost) => {

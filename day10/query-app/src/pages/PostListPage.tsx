@@ -22,14 +22,19 @@ export default function PostListPage() {
 
     const mutation = useMutation({
         mutationFn: createPost,
+        /*
         onSuccess: (newPost) => {
+            // 缓存里的每条数据都必须有唯一的 id，因为 React 的 key 要使用它。
+            const post = { ...newPost, id: Date.now() };   // 本地唯一 id
             // 直接改缓存：把新文章插到最前面
             // @param queryKey — The query key to set data for.
             // @param updater
             // Either the new data, or a function that receives the current data (which may be undefined) 
             // and returns the new data. The new data can be null if the query data type includes null.
-            queryClient.setQueryData<Post[]>(['posts'], (old = []) => [newPost, ...old]);
+            queryClient.setQueryData<Post[]>(['posts'], (old = []) => [post, ...old]);
         }
+        */
+       onSuccess: () => queryClient.invalidateQueries({ queryKey: ['posts'] }),    
     });
 
     const [searchParams] = useSearchParams();
