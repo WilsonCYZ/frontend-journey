@@ -5,7 +5,6 @@ import PostList from '../components/PostList';
 import { useDebounce } from '../hooks/useDebounce';
 import SearchBar from '../components/SearchBar';
 import { fetchPosts, createPost } from '../api';
-import type { Post } from '../types';
 import PostForm from '../components/PostForm';
 
 export default function PostListPage() {
@@ -16,12 +15,11 @@ export default function PostListPage() {
      * 然后开始写 if、for 和回调。
      * 这就是 React 里 “Hooks 区域” 的惯例，也是 ESLint 规则 react-hooks/rules-of-hooks 检查的对象：
      */
-    // const [title, setTitle] = useState('');
-    // const [body, setBody] = useState('');
     const queryClient = useQueryClient();
 
     const mutation = useMutation({
         mutationFn: createPost,
+        // 直接改缓存，立即响应，不发网络请求
         /*
         onSuccess: (newPost) => {
             // 缓存里的每条数据都必须有唯一的 id，因为 React 的 key 要使用它。
@@ -34,7 +32,9 @@ export default function PostListPage() {
             queryClient.setQueryData<Post[]>(['posts'], (old = []) => [post, ...old]);
         }
         */
-       onSuccess: () => queryClient.invalidateQueries({ queryKey: ['posts'] }),    
+
+        // 把缓存标记为“脏”，自动重新请求
+        onSuccess: () => queryClient.invalidateQueries({ queryKey: ['posts'] }),
     });
 
     const [searchParams] = useSearchParams();

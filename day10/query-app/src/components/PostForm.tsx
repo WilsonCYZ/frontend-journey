@@ -26,16 +26,19 @@ export default function PostForm({ onSubmit, isPending, error }: PostFormProps) 
             >
                 <input
                     value={title}
+                    required
                     onChange={(e) => setTitle(e.target.value)}
                     placeholder="文章标题…"
                 />
 
                 <input
                     value={body}
+                    required
                     onChange={(e) => setBody(e.target.value)}
                     placeholder="文章内容…"
                 />
 
+                {/* 提交中，使得按钮失效 */}
                 <button type="submit" disabled={isPending}>
                     {isPending ? '提交中…' : '新建文章'}
                 </button>
