@@ -192,6 +192,15 @@ id! 的意思是：「我向 TS 保证，这里的 id 一定不是 null / undefi
 运行时：! 什么都不做，不会检查，不会转换，只是编译期把类型从 string | undefined 收窄成 string；
 如果运行时它真的是 undefined，fetchPost(undefined) 会出错，! 不会救你。
 
+### useSearchParams
+SearchBar 调 setSearchParams 改 URL → URL 变了 → PostList 里的 useSearchParams 重新渲染拿到新 q。 不需要父子 props，也不需要全局状态库。
+
+地址栏会变成 /posts?q=react；
+
+刷新页面后 q 还在；
+
+把链接发给别人，对方打开也是同一个搜索词。
+
 
 
 ## 通用样式设定
